@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELYSIUM — Journal of Informal Scorpiology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-bg: #FFFFFF;
+    --color-text: #1a1a1a;
+    --color-text-secondary: #4a4a4a;
+    --color-border: #d0c8b8;
+    --color-border-light: #e8e2d6;
+    --color-highlight: #f5f0e8;
+    --color-section-bg: #faf8f4;
+    --font-title: 'Playfair Display', 'Times New Roman', serif;
+    --font-subtitle: 'Book Antiqua', 'Palatino Linotype', serif;
+    --font-heading: 'Palatino Linotype', 'EB Garamond', serif;
+    --font-body: 'Libre Baskerville', 'Baskerville Old Face', 'Georgia', serif;
+    --font-label: 'Times New Roman', serif;
+    --font-article-title: 'Libre Franklin', 'Franklin Gothic Medium', sans-serif;
+    --font-article-author: 'Cormorant Garamond', 'Constantia', serif;
+    --font-article-issue: 'Libre Franklin', 'Bahnschrift', sans-serif;
+    --font-citation: 'EB Garamond', 'Garamond', serif;
+    --font-search-heading: 'Cambria', 'EB Garamond', serif;
+    --font-search-label: 'Georgia', serif;
+    --font-greek: 'Times New Roman', serif;
+    --font-nav: 'EB Garamond', 'Palatino Linotype', serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background: var(--color-bg);
+    line-height: 1.75;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .site-header {
+    text-align: center;
+    padding: 56px 20px 0;
+    cursor: pointer;
+  }
+
+  .journal-title {
+    font-family: var(--font-title);
+    font-weight: 800;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    letter-spacing: 0.28em;
+    color: var(--color-text);
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .journal-subtitle {
+    font-family: var(--font-subtitle);
+    font-weight: 700;
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    letter-spacing: 0.15em;
+    color: var(--color-text-secondary);
+    margin-top: 6px;
+    font-style: normal;
+  }
+
+  .header-rule {
+    width: 100%;
+    max-width: 680px;
+    margin: 32px auto 0;
+    border: none;
+    border-top: 1.5px solid var(--color-border);
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    padding: 20px 20px;
+    position: sticky;
+    top: 0;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  nav a {
+    font-family: var(--font-nav);
+    font-size: 1.02rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.25s;
+    position: relative;
+    cursor: pointer;
+    padding-bottom: 3px;
+    white-space: nowrap;
+  }
+
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0;
+    width: 0; height: 1.5px;
+    background: var(--color-text);
+    transition: width 0.3s ease;
+  }
+
+  nav a:hover { color: var(--color-text); }
+  nav a:hover::after { width: 100%; }
+  nav a.active { color: var(--color-text); }
+  nav a.active::after { width: 100%; }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 28px;
+    flex: 1;
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 48px 0 24px;
+    display: none;
+    animation: fadeSection 0.3s ease;
+  }
+
+  .section.active { display: block; }
+
+  @keyframes fadeSection {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.6rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 28px;
+    color: var(--color-text);
+  }
+
+  .section-title::before {
+    content: '\00a7';
+    margin-right: 10px;
+    color: var(--color-border);
+    font-weight: 400;
+  }
+
+  /* Subsection headings (Etymology, Aims and Scope, etc.) */
+  .subsection-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 0.03em;
+    margin-top: 36px;
+    margin-bottom: 14px;
+    color: var(--color-text);
+  }
+
+  .about-block { margin-bottom: 18px; }
+  .about-block:last-child { margin-bottom: 0; }
+
+  .about-text {
+    font-size: 0.97rem;
+    color: var(--color-text);
+    line-height: 1.8;
+  }
+
+  .about-text a {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-color: var(--color-border);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.2s;
+  }
+
+  .about-text a:hover { text-decoration-color: var(--color-text); }
+
+  .greek {
+    font-family: var(--font-greek);
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  .greek-roman {
+    font-family: var(--font-greek);
+    font-style: normal;
+    font-weight: 400;
+  }
+
+  /* Bullet lists */
+  .content-list {
+    margin: 10px 0 14px 28px;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--color-text);
+  }
+
+  .content-list li {
+    margin-bottom: 3px;
+    padding-left: 4px;
+  }
+
+  /* Citation format box */
+  .citation-example {
+    font-family: var(--font-citation);
+    font-size: 1.02rem;
+    background: var(--color-highlight);
+    padding: 14px 20px;
+    margin: 10px 0 14px;
+    border-left: 3px solid var(--color-border);
+    line-height: 1.7;
+  }
+
+  .citation-example em { font-style: italic; }
+
+  .citation-note {
+    font-size: 0.92rem;
+    color: var(--color-text);
+    line-height: 1.75;
+  }
+
+  .note-box {
+    font-size: 0.92rem;
+    color: var(--color-text-secondary);
+    margin-top: 18px;
+    padding: 12px 18px;
+    background: var(--color-section-bg);
+    border: 1px solid var(--color-border-light);
+  }
+
+  /* Template / email buttons */
+  .download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-article-issue);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-text);
+    text-decoration: none;
+    padding: 10px 22px;
+    border: 1.5px solid var(--color-border);
+    transition: all 0.25s;
+    letter-spacing: 0.03em;
+  }
+
+  .download-btn:hover {
+    background: var(--color-text);
+    color: var(--color-bg);
+    border-color: var(--color-text);
+  }
+
+  .download-btn svg {
+    width: 16px; height: 16px;
+    stroke: currentColor; fill: none; stroke-width: 2;
+  }
+
+  .template-row { margin: 4px 0 14px; }
+
+  /* SEARCH */
+  .search-panel {
+    background: var(--color-section-bg);
+    border: 1px solid var(--color-border-light);
+    padding: 24px 28px;
+    margin-bottom: 32px;
+  }
+
+  .search-heading {
+    font-family: var(--font-search-heading);
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+    letter-spacing: 0.03em;
+  }
+
+  .search-row {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .search-row label {
+    font-family: var(--font-search-label);
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    min-width: 95px;
+    flex-shrink: 0;
+  }
+
+  .search-row input[type="text"] {
+    flex: 1; min-width: 180px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    padding: 8px 14px;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-row input[type="text"]:focus { border-color: var(--color-text); }
+
+  .search-mode {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-border-light);
+  }
+
+  .search-mode span {
+    font-family: var(--font-search-label);
+    font-size: 0.88rem;
+    color: var(--color-text-secondary);
+    min-width: 95px;
+  }
+
+  .mode-toggle {
+    display: flex;
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+  }
+
+  .mode-toggle button {
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    padding: 6px 16px;
+    border: none;
+    background: var(--color-bg);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .mode-toggle button.active {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  .mode-toggle button:not(:last-child) {
+    border-right: 1px solid var(--color-border);
+  }
+
+  .search-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .btn-search, .btn-clear {
+    font-family: var(--font-article-issue);
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 8px 24px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: all 0.2s;
+  }
+
+  .btn-search {
+    background: var(--color-text);
+    color: var(--color-bg);
+    border: 1.5px solid var(--color-text);
+  }
+
+  .btn-search:hover { background: var(--color-text-secondary); }
+
+  .btn-clear {
+    background: transparent;
+    color: var(--color-text-secondary);
+    border: 1.5px solid var(--color-border);
+  }
+
+  .btn-clear:hover { border-color: var(--color-text); color: var(--color-text); }
+
+  /* ARTICLE LIST */
+  .article-list { list-style: none; }
+
+  .article-item {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--color-border-light);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .article-item:first-child { border-top: 1px solid var(--color-border-light); }
+
+  .article-item:hover {
+    background: var(--color-highlight);
+    padding-left: 16px; padding-right: 16px;
+    margin-left: -16px; margin-right: -16px;
+  }
+
+  .article-item-title {
+    font-family: var(--font-article-title);
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--color-text);
+    line-height: 1.45;
+  }
+
+  .article-item-meta {
+    margin-top: 5px;
+    display: flex;
+    gap: 18px;
+    align-items: baseline;
+    flex-wrap: wrap;
+  }
+
+  .article-item-author {
+    font-family: var(--font-article-author);
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+    font-style: italic;
+  }
+
+  .article-item-issue {
+    font-family: var(--font-article-issue);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    letter-spacing: 0.05em;
+  }
+
+  .no-results {
+    text-align: center;
+    padding: 40px 0;
+    color: var(--color-text-secondary);
+    font-style: italic;
+    font-size: 0.95rem;
+  }
+
+  /* PAGINATION */
+  .pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border-light);
+  }
+
+  .pagination button {
+    font-family: var(--font-article-issue);
+    font-size: 0.85rem;
+    min-width: 36px; height: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pagination button:hover { border-color: var(--color-text); color: var(--color-text); }
+
+  .pagination button.active-page {
+    background: var(--color-text);
+    color: var(--color-bg);
+    border-color: var(--color-text);
+  }
+
+  .pagination button:disabled {
+    opacity: 0.35; cursor: default; pointer-events: none;
+  }
+
+  .pagination-info {
+    font-family: var(--font-search-label);
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
+    margin-left: 12px;
+  }
+
+  .pagination-goto {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 16px;
+    font-family: var(--font-search-label);
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
+  }
+
+  .pagination-goto input {
+    width: 48px;
+    font-family: var(--font-article-issue);
+    font-size: 0.82rem;
+    padding: 4px 8px;
+    border: 1px solid var(--color-border);
+    text-align: center;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .pagination-goto input:focus { border-color: var(--color-text); }
+
+  /* ARTICLE DETAIL OVERLAY */
+  .article-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: 200;
+    overflow-y: auto;
+    padding: 40px 20px;
+  }
+
+  .article-overlay.active {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    animation: fadeIn 0.25s ease;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .article-detail {
+    background: var(--color-bg);
+    width: 100%; max-width: 860px;
+    padding: 48px 52px;
+    position: relative;
+    border: 1px solid var(--color-border-light);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    animation: slideUp 0.3s ease;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .detail-close {
+    position: absolute; top: 18px; right: 22px;
+    font-size: 1.6rem; cursor: pointer;
+    color: var(--color-text-secondary);
+    background: none; border: none;
+    font-family: serif;
+    transition: color 0.2s; line-height: 1;
+  }
+
+  .detail-close:hover { color: var(--color-text); }
+
+  .detail-title {
+    font-family: var(--font-article-title);
+    font-weight: 700; font-size: 1.4rem;
+    line-height: 1.35; margin-bottom: 10px;
+    padding-right: 40px;
+  }
+
+  .detail-authors {
+    font-family: var(--font-article-author);
+    font-size: 1.1rem; font-style: italic;
+    color: var(--color-text-secondary);
+    margin-bottom: 4px;
+  }
+
+  .detail-issue {
+    font-family: var(--font-article-issue);
+    font-size: 0.85rem; font-weight: 500;
+    color: var(--color-text-secondary);
+    letter-spacing: 0.05em; margin-bottom: 20px;
+  }
+
+  .detail-doi {
+    font-family: var(--font-citation);
+    font-size: 0.9rem; margin-bottom: 22px;
+  }
+
+  .detail-doi a {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-color: var(--color-border);
+    text-underline-offset: 3px;
+  }
+
+  .detail-doi a:hover { text-decoration-color: var(--color-text); }
+
+  .detail-stats {
+    font-family: var(--font-article-issue);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    color: var(--color-text-secondary);
+    margin: -14px 0 22px;
+  }
+
+  .detail-section-label {
+    font-family: var(--font-label);
+    font-weight: 700; font-size: 0.95rem;
+    margin-bottom: 8px; margin-top: 22px;
+  }
+
+  .detail-abstract {
+    font-family: var(--font-body);
+    font-size: 0.93rem; line-height: 1.8;
+    color: var(--color-text); margin-bottom: 20px;
+  }
+
+  .detail-citation {
+    font-family: var(--font-citation);
+    font-size: 0.95rem;
+    background: var(--color-highlight);
+    padding: 14px 20px 36px;
+    border-left: 3px solid var(--color-border);
+    line-height: 1.7; margin-bottom: 28px;
+    position: relative;
+  }
+
+  .copy-citation {
+    position: absolute; bottom: 10px; right: 10px;
+    font-family: var(--font-article-issue);
+    font-size: 0.72rem; padding: 4px 10px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    cursor: pointer; letter-spacing: 0.04em;
+    transition: all 0.2s;
+  }
+
+  .copy-citation:hover { background: var(--color-text); color: var(--color-bg); }
+
+  .detail-actions {
+    display: flex; gap: 14px; margin-top: 28px; flex-wrap: wrap;
+  }
+
+  .btn-pdf {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-article-issue);
+    font-size: 0.88rem; font-weight: 500;
+    padding: 11px 26px; text-decoration: none;
+    letter-spacing: 0.04em; transition: all 0.25s;
+    cursor: pointer; border: 1.5px solid var(--color-text);
+  }
+
+  .btn-pdf-preview { background: var(--color-text); color: var(--color-bg); }
+  .btn-pdf-preview:hover { background: var(--color-text-secondary); border-color: var(--color-text-secondary); }
+  .btn-pdf-download { background: transparent; color: var(--color-text); }
+  .btn-pdf-download:hover { background: var(--color-text); color: var(--color-bg); }
+
+  .btn-pdf svg {
+    width: 16px; height: 16px;
+    stroke: currentColor; fill: none; stroke-width: 2;
+  }
+
+  .pdf-preview-container {
+    display: none;
+    margin-top: 24px;
+    border: 1px solid var(--color-border);
+    background: #f5f5f5;
+    max-height: 70vh;
+    overflow-y: auto;
+    padding: 12px;
+  }
+
+  .pdf-preview-container.active { display: block; }
+
+  .pdf-preview-container canvas {
+    display: block;
+    width: 100%; height: auto;
+    margin: 0 auto 12px;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+  }
+
+  .pdf-preview-container canvas:last-child { margin-bottom: 0; }
+
+  .pdf-status {
+    font-family: var(--font-body);
+    font-size: 0.86rem;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+    text-align: center;
+    padding: 10px 14px 14px;
+  }
+
+  .pdf-status a {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-color: var(--color-border);
+    text-underline-offset: 3px;
+  }
+
+  /* SCROLL BUTTONS */
+  .scroll-buttons {
+    position: fixed; bottom: 28px; right: 28px;
+    display: flex; flex-direction: column; gap: 8px;
+    z-index: 150;
+    /* hidden while the page is idle, so it never covers text on narrow screens */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+
+  .scroll-buttons.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .scroll-btn {
+    width: 40px; height: 40px;
+    border: 1.5px solid var(--color-border);
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    color: var(--color-text-secondary);
+  }
+
+  .scroll-btn:hover {
+    border-color: var(--color-text);
+    color: var(--color-text);
+    background: var(--color-bg);
+  }
+
+  .scroll-btn svg {
+    width: 18px; height: 18px;
+    stroke: currentColor; fill: none; stroke-width: 2;
+  }
+
+  footer {
+    text-align: center;
+    padding: 32px 20px;
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
+    border-top: 1px solid var(--color-border-light);
+    margin-top: 10px;
+    font-family: var(--font-article-issue);
+    letter-spacing: 0.04em;
+  }
+
+  footer a {
+    color: var(--color-text-secondary);
+    text-decoration: underline;
+    text-decoration-color: var(--color-border);
+    text-underline-offset: 3px;
+  }
+
+  /* ===== SECTION FIGURE (one per module, at the bottom) ===== */
+  .section-figure {
+    margin: 18px 0 0;
+  }
+
+  .section-figure img {
+    display: block;
+    width: 100%;          /* = width of the main text block */
+    height: auto;
+    border: 1px solid var(--color-border-light);
+  }
+
+  @media (max-width: 640px) {
+    nav { gap: 14px; padding: 14px 12px; flex-wrap: wrap; }
+    nav a { font-size: 0.88rem; }
+    .container { padding: 0 18px; }
+    .section { padding: 32px 0 16px; }
+    .article-detail { padding: 28px 20px; }
+    .search-row { flex-direction: column; gap: 6px; }
+    .search-row label { min-width: unset; }
+    .search-mode { flex-direction: column; gap: 10px; align-items: flex-start; }
+    .search-mode span { min-width: unset; }
+    .detail-actions { flex-direction: column; }
+    .scroll-buttons { bottom: 16px; right: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header" onclick="navigateTo('about')">
+  <div class="journal-title">ELYSIUM</div>
+  <div class="journal-subtitle">Journal of Informal Scorpiology</div>
+  <hr class="header-rule">
+</header>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a data-section="about" onclick="navigateTo('about')">About the Journal</a>
+  <a data-section="editorial-board" onclick="navigateTo('editorial-board')">Editorial Board</a>
+  <a data-section="citation" onclick="navigateTo('citation')">Citation Format</a>
+  <a data-section="submission" onclick="navigateTo('submission')">Submission Guidelines</a>
+  <a data-section="articles" onclick="navigateTo('articles')">Articles</a>
+</nav>
+
+<!-- MAIN -->
+<main class="container">
+
+  <!-- ======== ABOUT THE JOURNAL ======== -->
+  <section id="about" class="section active">
+    <h2 class="section-title">About the Journal</h2>
+
+    <div class="about-block">
+      <p class="about-text">
+        <b>ELYSIUM</b> is an informal journal primarily dedicated to scorpiology (Arachnida: Scorpiones). It was established as an archival platform for recording observations, notes, arguments, and other forms of scholarly communication that may not meet the methodological or editorial standards required for formal scientific publication but may nevertheless hold informational or historical value.
+      </p>
+    </div>
+
+    <div class="about-block">
+      <p class="about-text">
+        The journal is intended especially for documenting amateur findings, preliminary observations, speculative ideas, or otherwise unconventional contributions that might remain unpublished in traditional venues. Articles published in <b>ELYSIUM</b> <i>do not</i> enter major indexing systems such as SCI or Scopus, and any taxonomic acts appearing in the journal are <i>not</i> intended to constitute formally valid nomenclatural decisions.
+      </p>
+    </div>
+
+    <div class="about-block">
+      <p class="about-text">
+        The objective is to provide a space where observations and discussions concerning scorpions can be recorded openly and preserved for reference, while allowing authors to explore ideas and share information without the constraints of formal publication requirements.
+      </p>
+    </div>
+
+    <!-- Etymology -->
+    <h3 class="subsection-title">Etymology</h3>
+
+    <div class="about-block">
+      <p class="about-text">
+        The journal's name derives from the Ancient Greek <span class="greek">Ἠλύσιον</span> (<span class="greek-roman">Ēlýsion</span>), referring to the Elysian Fields—a place of ideal happiness in Greek mythology often associated with the afterlife of heroic or virtuous individuals. In classical literature it frequently appears in the expression <span class="greek">Ἠλύσιον πεδίον</span> (Elysian field), where <span class="greek">πεδίον</span> means "field".
+      </p>
+    </div>
+
+    <div class="about-block">
+      <p class="about-text">
+        Within the context of this journal, the name metaphorically denotes a "field" devoted to scorpiology. It also alludes to the chief editor's retirement from formal academic publication in this discipline. Therefore, this journal symbolically evokes a hermitage—a secluded refuge for continued reflection on scorpiology beyond formal academia.
+      </p>
+    </div>
+
+    <!-- Aims and Scope -->
+    <h3 class="subsection-title">Aims and Scope</h3>
+
+    <div class="about-block">
+      <p class="about-text">
+        The primary focus of <b>ELYSIUM</b> is scorpions (Arachnida: Scorpiones). Submissions may address any topic related to scorpiology, including but not limited to:
+      </p>
+      <ul class="content-list">
+        <li>Field/captive observations</li>
+        <li>Behavioral/teratological notes</li>
+        <li>Morphological analyses</li>
+        <li>Historical commentary</li>
+        <li>Methodological reflections</li>
+        <li>Speculative or exploratory discussions</li>
+      </ul>
+    </div>
+
+    <div class="about-block">
+      <p class="about-text">
+        Although the journal is primarily devoted to scorpions, contributions concerning other arachnids or arthropods may also be considered. However, the current editor specializes exclusively in scorpiology and may not be able to review submissions beyond this field. Researchers with relevant publication backgrounds in other taxa are therefore welcome to apply for membership on the editorial board.
+      </p>
+    </div>
+
+    <div class="about-block">
+      <p class="about-text">
+        Because the journal is designed as an informal documentation platform, requirements regarding novelty, analytical depth, or methodological thoroughness are not imposed. Authors are primarily expected to ensure that their manuscripts are clearly written and that figures or illustrations are of adequate quality.
+      </p>
+    </div>
+
+    <!-- Background -->
+    <h3 class="subsection-title">Background</h3>
+
+    <div class="about-block">
+      <p class="about-text">
+        The journal was established before but launched after the chief editor completed her final formal publication in scorpiology (<a href="https://mds.marshall.edu/euscorpius/vol2026/iss438/1/" target="_blank" rel="noopener" style="text-decoration: underline; color: inherit;">Tang, 2026</a>). Its creation was motivated by the view that interesting or potentially valuable observations should not remain undocumented merely because they do not conform to the conventions of formal scientific literature.
+      </p>
+    </div>
+
+    <div class="about-block">
+      <p class="about-text">
+        Although the journal does not anticipate a large volume of submissions—since professional researchers generally prefer formal publication venues and many amateurs are not inclined to write articles—it aims to provide an accessible outlet for those who nevertheless wish to document their observations or ideas.
+      </p>
+    </div>
+
+    <!-- Editorial Policy -->
+    <h3 class="subsection-title">Editorial Policy</h3>
+
+    <div class="about-block">
+      <p class="about-text">
+        The journal currently operates with a simplified editorial structure and does not employ a formal peer-review system. Submissions are reviewed solely by the chief editor to ensure basic clarity and suitability for archiving.
+      </p>
+    </div>
+
+    <div class="about-block">
+      <p class="about-text">
+        Given the informal nature of the publication, responsibility for the accuracy and interpretation of the content rests with the respective authors. The journal itself does not guarantee the absolute scientific correctness of published materials. Taxonomic acts presented in <b>ELYSIUM</b> are intended for discussion or documentation only and should not be regarded as formally valid under the conventions of zoological nomenclature.
+      </p>
+    </div>
+
+    <figure class="section-figure">
+      <img src="figures/Fig_1.webp" alt="Figure 1" width="2000" height="1138" loading="lazy" decoding="async">
+    </figure>
+  </section>
+
+  <!-- ======== EDITORIAL BOARD ======== -->
+  <section id="editorial-board" class="section">
+    <h2 class="section-title">Editorial Board</h2>
+
+    <div class="about-block">
+      <p class="about-text">
+        The journal is currently edited solely by <b>Victoria Tang</b> (VT), a Chinese independent researcher specializing in scorpions. A list of her previous publications can be found on her <a href="https://www.researchgate.net/profile/Victoria-Tang-8" target="_blank" rel="noopener">ResearchGate profile</a>.
+      </p>
+    </div>
+
+    <div class="about-block">
+      <p class="about-text"><b>Editor contact email:</b></p>
+      <div style="margin-top: 6px;">
+        <button class="download-btn" onclick="copyEmail(this)" title="Click to copy email address">
+          <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22 4 12 13 2 4"/></svg>
+          <span>jibril.flueqel@gmail.com</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="about-block" style="margin-top: 24px;">
+      <p class="about-text">
+        Because the journal is presently operated by a single editor and primarily focused on scorpiology, all submitted manuscripts are reviewed only by the editor. Applications for additional editorial board members are welcomed, particularly from researchers with formal publication backgrounds in other arachnid or arthropod taxa.
+      </p>
+    </div>
+
+    <figure class="section-figure">
+      <img src="figures/Fig_2.webp" alt="Figure 2" width="2000" height="1333" loading="lazy" decoding="async">
+    </figure>
+  </section>
+
+  <!-- ======== CITATION FORMAT ======== -->
+  <section id="citation" class="section">
+    <h2 class="section-title">Citation Format</h2>
+
+    <div class="about-block">
+      <p class="about-text">
+        Articles published in <b>ELYSIUM</b> are referenced in the following format:
+      </p>
+      <div class="citation-example">
+        Author(s). Year. Title. <em>Elysium</em>, <b>No. X</b>: 1–N.
+      </div>
+    </div>
+
+    <div class="about-block">
+      <p class="about-text"><b>Name formatting notes:</b></p>
+      <ul class="content-list">
+        <li>Western names follow standard scientific citation conventions.</li>
+        <li>Compound surnames such as de Dubois retain their original form.</li>
+        <li>Chinese names are written in Hanyu Pinyin.</li>
+      </ul>
+    </div>
+
+    <div class="about-block">
+      <p class="about-text"><b>Example:</b></p>
+      <p class="about-text" style="margin-top: 4px;">
+        John Doe (Doe, J.), Jeanne Antoinette de Dubois (de Dubois, J. A.), Junbin Deng (Deng, J.-B.)
+      </p>
+    </div>
+
+    <figure class="section-figure">
+      <img src="figures/Fig_3.webp" alt="Figure 3" width="2000" height="1333" loading="lazy" decoding="async">
+    </figure>
+  </section>
+
+  <!-- ======== SUBMISSION GUIDELINES ======== -->
+  <section id="submission" class="section">
+    <h2 class="section-title">Submission Guidelines</h2>
+
+    <div class="about-block">
+      <p class="about-text">
+        The journal aims to maintain a simple and transparent submission process. A basic manuscript template is provided for the convenience of authors. This template serves as an initial format, and the final layout of accepted manuscripts will be adjusted by the editor.
+      </p>
+      <div class="template-row">
+        <a href="Manuscript_Template.docx" download class="download-btn" title="Download manuscript template">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Manuscript Template (.docx)
+        </a>
+      </div>
+    </div>
+
+    <div class="about-block">
+      <p class="about-text">
+        Authors are requested to check the following aspects when preparing their manuscripts:
+      </p>
+      <ul class="content-list">
+        <li>Font family and font size</li>
+        <li>Paragraph spacing</li>
+        <li>Page margins and layout</li>
+        <li>Clarity of figures and illustrations</li>
+      </ul>
+    </div>
+
+    <div class="about-block">
+      <p class="about-text">
+        Manuscripts should be submitted via email. Whenever possible, the main text, figures, and tables should be provided as separate files. Grouping these files into a single compressed archive (e.g., ZIP) is recommended.
+      </p>
+    </div>
+
+    <div class="about-block" style="margin-top: 20px;">
+      <p class="about-text"><b>Submit via email:</b></p>
+      <div style="margin-top: 6px;">
+        <button class="download-btn" onclick="copyEmail(this)" title="Click to copy email address">
+          <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22 4 12 13 2 4"/></svg>
+          <span>jibril.flueqel@gmail.com</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="about-block" style="margin-top: 18px;">
+      <p class="about-text">
+        All accepted articles are archived externally on <b>Zenodo</b> to ensure long-term accessibility. For each publication, both the original submitted version and the finalized formatted version are stored.
+      </p>
+    </div>
+
+    <div class="note-box">
+      Authors who are uncertain about their English writing may use language-editing tools or AI-assisted proofreading to improve grammatical clarity before submission.
+    </div>
+
+    <figure class="section-figure">
+      <img src="figures/Fig_4.webp" alt="Figure 4" width="2000" height="1333" loading="lazy" decoding="async">
+    </figure>
+  </section>
+
+  <!-- ======== ARTICLES ======== -->
+  <section id="articles" class="section">
+    <h2 class="section-title">Articles</h2>
+
+    <div class="search-panel">
+      <div class="search-heading">Search in this journal</div>
+      <div class="search-row">
+        <label for="search-keyword">By keyword(s)</label>
+        <input type="text" id="search-keyword" placeholder="e.g. Chaerilus, behavior, morphology">
+      </div>
+      <div class="search-row">
+        <label for="search-author">By author</label>
+        <input type="text" id="search-author" placeholder="e.g. Tang">
+      </div>
+      <div class="search-row">
+        <label for="search-year">By year</label>
+        <input type="text" id="search-year" placeholder="e.g. 2026">
+      </div>
+      <div class="search-mode">
+        <span>Match mode</span>
+        <div class="mode-toggle">
+          <button class="active" data-mode="contains" onclick="setSearchMode('contains')">Contains</button>
+          <button data-mode="exact" onclick="setSearchMode('exact')">Exact word</button>
+        </div>
+      </div>
+      <div class="search-actions">
+        <button class="btn-search" onclick="performSearch()">Search</button>
+        <button class="btn-clear" onclick="clearSearch()">Clear</button>
+      </div>
+    </div>
+
+    <ul class="article-list" id="article-list"></ul>
+    <div class="pagination" id="pagination"></div>
+
+    <figure class="section-figure">
+      <img src="figures/Fig_5.webp" alt="Figure 5" width="2000" height="1333" loading="lazy" decoding="async">
+    </figure>
+  </section>
+
+</main>
+
+<!-- ARTICLE DETAIL OVERLAY -->
+<div class="article-overlay" id="article-overlay" onclick="closeDetail(event)">
+  <div class="article-detail" onclick="event.stopPropagation()">
+    <button class="detail-close" onclick="closeDetail()">&times;</button>
+    <div id="detail-content"></div>
+  </div>
+</div>
+
+<!-- SCROLL BUTTONS -->
+<div class="scroll-buttons">
+  <button class="scroll-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Scroll to top">
+    <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+  <button class="scroll-btn" onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})" title="Scroll to bottom">
+    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  ELYSIUM &mdash; Journal of Informal Scorpiology &copy; <span id="footer-year"></span>&ensp;|&ensp;Hosted on <a href="https://github.com/Viktoriae-T" target="_blank" rel="noopener">GitHub Pages</a>&ensp;|&ensp;Archived on <a href="https://zenodo.org" target="_blank" rel="noopener">Zenodo</a>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+  // ==========================================
+  // TAB NAVIGATION
+  // ==========================================
+  function navigateTo(sectionId) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    const target = document.getElementById(sectionId);
+    if (target) {
+      target.classList.remove('active');
+      void target.offsetWidth;
+      target.classList.add('active');
+    }
+    document.querySelectorAll('#main-nav a').forEach(a => {
+      a.classList.toggle('active', a.dataset.section === sectionId);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ==========================================
+  // ARTICLE DATA
+  // ==========================================
+const articles = [
+    {
+      id: 1,
+      title: "Epistemic renovation of scorpiology in China",
+      authors: "Tang, V.",
+      year: 2026,
+      issue: "1",
+      abstract: "This study constitutes a censorious <i>methodological</i> and <i>epistemological</i> monograph of scorpiology in China, covering the following: <i>Scorpiops pococki</i> Zhu, Qi &amp; Lourenço, 2005 <i><b>nomen dubium</b></i> = <i>Scorpiops langxian</i> Zhu, Qi &amp; Lourenço, 2005 <i><b>nomen dubium</b></i> = <i>Scorpiops tibetanus</i> Hirst, 1911 <b>syn. n.</b>; formal exclusion of <i>S. hardwickii</i> (Gervais, 1843) and <i>S. petersii</i> Pocock, 1893 from the scorpiofauna of China; preliminary ecological niche modeling of the <i>S. tibetanus</i> clade; characterization of <i>S.</i> aff. <i>ingens</i> sensu Tang, 2026 and <i>S. tibetanus</i> from Lhasa, Tibet (exploratory; most current evidence suggests conspecificity), with illustrated intraspecific variation of hemispermatophore morphology; first report of ectoparasitic mites in Tibetan <i>Scorpiops</i> (<i>S.</i> aff. <i>ingens</i>, <i>S. luridus</i> Zhu et al., 2005, <i>S. songi</i> Di &amp; Qiao, 2020, <i>S. tibetanus</i>); description of <i>S.</i> aff. <i>xui</i> sensu Tang, 2026 from Lincang, Yunnan, alongside a new R package, \u2018tricon\u2019, for visualizing scorpion trichobothrial pattern using a \u201cDirection-Aware Hierarchical Alignment (DAHA)\u201d method; characterization of <i>S. obluda</i> <b>sp. indet.</b> Tang, 2026 <i>nomen nudum</i> from Mainling, Tibet; clarification on the identity of <i>S. luridus</i> and <i>S. songi</i>; fifteen new cases of anatomical anomaly (<i>S.</i> aff. <i>ingens</i>, <i>S.</i> aff. <i>xui</i>, <i>S. atomatus</i> (Qi et al., 2005), <i>S. bhutanensis</i> Tikader &amp; Bastawade, 1983, <i>S. luridus</i>, <i>S. songi</i>); account of unresolved issues in Chinese scorpion taxonomy. <i>Chaerilus tessellatus</i> Qi, Zhu &amp; Lourenço, 2005 and <i>Reddyanus wenjieae</i> Huang, Liu &amp; Di, 2025 are treated as <i><b>nomina dubia</b></i>. Theoretical discussions on subspecies and quantifications of scorpion cuticle granulation and telson length are provided.",
+      doi: "10.5281/zenodo.20736280",
+      zenodoUrl: "https://zenodo.org/records/20736280",
+      pdfUrl: "https://zenodo.org/records/20736280/files/Elysium. 2026. No. 1.pdf",
+      pages: "1\u2013308"
+    },
+    {
+      id: 2,
+      title: "On the identity of <i>Chaerilus julietteae</i> Lourenço, 2011 (Scorpiones: Chaerilidae) \u2014 <i>in memoriam</i> Guoxuan Chen",
+      authors: "Tang, V.",
+      year: 2026,
+      issue: "2",
+      abstract: "The adult morphology of <i>Chaerilus julietteae</i> Lourenço, 2011 is clarified based on recently collected specimens from Vietnam putatively corresponding to this species. This informal article is dedicated to my Chinese friend, Guoxuan Chen (Kaohsiung, Taiwan, China), a promising amateur scorpion enthusiast, who deceased from a brain stroke caused by the rupture of an arteriovenous malformation on 7<sup>th</sup> March 2026 at the age of 24.",
+      doi: "10.5281/zenodo.18917069",
+      zenodoUrl: "https://zenodo.org/records/18917069",
+      pdfUrl: "https://zenodo.org/records/18917069/files/Elysium. 2026. No. 2.pdf",
+      pages: "1\u201314"
+    },
+    {
+      id: 3,
+      title: "A critical review of <i>Scorpion Biology and Toxins</i> (Li et al., 2016)",
+      authors: "Tang, V.",
+      year: 2026,
+      issue: "3",
+      abstract: "The Chinese academic monograph on scorpions, <i>Scorpion Biology and Toxins</i> (“蝎生物学与毒素”), authored by Wenxin Li et al., 2016, is hereby reviewed with regard to several critical issues: nomenclature and biological facts.",
+      doi: "10.5281/zenodo.19487188",
+      zenodoUrl: "https://zenodo.org/records/19487188",
+      pdfUrl: "https://zenodo.org/records/19487188/files/Elysium. 2026. No. 3.pdf",
+      pages: "1\u201322"
+    },
+    {
+      id: 4,
+      title: "Misapplication of statistics in scorpiology: a case study",
+      authors: "Tang, V.",
+      year: 2026,
+      issue: "4",
+      abstract: "A recent paper by Ait Hammou et al. (2026) studied morphometric differentiation among <i>Androctonus aeneas</i> C. L. Koch, 1839, <i>A. liouvillei</i> (Pallary, 1924), and putative hybrids from Algeria, based on 23 linear measurements from 12 females. The present article re-examines the statistical procedures applied therein through an independent reproduction of all reported analyses using the same data matrix. Six categories of issues are identified. <b>(1)</b> The 23 variables consist exclusively of raw absolute-size measurements and thus contain no shape information. The first principal component, which accounts for 71.6 % of the total variance, shows uniformly negative loadings across all 23 variables and thus represents a generalized size axis. <b>(2)</b> Two data anomalies (the carapace length of <i>A. aeneas</i> (Rechaiga) and the telson width of <i>A. liouvillei</i> (Arbouat bayadh) are statistically incompatible with the remainder of the dataset. The true carapace length of <i>A. aeneas</i> (Rechaiga) is reconstructed as 26.97 mm using two independent geometric methods. <b>(3)</b> The sample size (<i>n</i> = 12, distributed 7 : 3 : 2) invalidates the authors\u2019 multivariate procedures in several mathematically distinct ways: degenerate within-group variance for <i>A. aeneas</i>, unreliable asymptotic approximation in the Kruskal\u2013Wallis test, and a singular within-class scatter matrix preventing linear discriminant analysis from running under a standard implementation (R\u2019s MASS::lda() returns the error \u201cvariables are collinear\u201d). <b>(4)</b> No correction for multiple comparisons was applied to the 23 simultaneous univariate tests. None of the three variables reported as \u201csignificant\u201d by the authors remains significant after either Bonferroni or Benjamini\u2013Hochberg correction, even when exact rather than asymptotic p-values are used. <b>(5)</b> The authors\u2019 verbal interpretations of their PCA, HCA, and LDA results contradict the corresponding figures, while PCA and HCA partition the 12 specimens in qualitatively different ways. <b>(6)</b> Re-analysis after Mosimann log-shape ratio transformation, which removes the dominant size component, places the three putative hybrids within the <i>A. liouvillei</i> point cloud rather than between the two parental species. In a DAPC of the size-corrected data with regularized dimensionality (n.pca = 2), the training-set classification accuracy decreases from 100% (the value implicitly obtained by the authors\u2019 <i>p</i> &gt; <i>N</i>\u2212<i>g</i> LDA) to 67%. The hybrid status of the three specimens assigned <i>a priori</i> on the basis of collection from \u201ccontact zones\u201d is therefore unsupported by any multivariate analysis once size is properly disentangled from shape.",
+      doi: "10.5281/zenodo.20371057",
+      zenodoUrl: "https://zenodo.org/records/20371057",
+      pdfUrl: "https://zenodo.org/records/20371057/files/Elysium. 2026. No. 4.pdf",
+      pages: "1\u201314"
+    },
+    {
+      id: 5,
+      title: "iNaturalist does not deserve voluntary contributions from observers and identifiers",
+      authors: "Tang, V.",
+      year: 2026,
+      issue: "5",
+      abstract: "The case study is an incident in late October 2025 under a <i>Megacormus</i> observation. The subjective judgment is about what the system deserves, not about what users will or should do. This article is written to clarify my stance of iNaturalist.",
+      doi: "10.5281/zenodo.20618676",
+      zenodoUrl: "https://zenodo.org/records/20618676",
+      pdfUrl: "https://zenodo.org/records/20618676/files/Elysium. 2026. No. 5.pdf",
+      pages: "1\u201334"
+    }
+  ];
+
+  // ==========================================
+  // SEARCH
+  // ==========================================
+  let searchMode = 'contains';
+  let filteredArticles = [...articles];
+
+  function setSearchMode(mode) {
+    searchMode = mode;
+    document.querySelectorAll('.mode-toggle button').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.mode === mode);
+    });
+  }
+
+  function matchField(fieldValue, query) {
+    if (!query.trim()) return true;
+    const fieldLower = fieldValue.toLowerCase();
+    const terms = query.toLowerCase().trim().split(/\s+/);
+    if (searchMode === 'contains') {
+      return terms.every(term => fieldLower.includes(term));
+    } else {
+      const fieldWords = fieldLower.split(/[\s,.\-;:()&]+/).filter(Boolean);
+      return terms.every(term => fieldWords.includes(term));
+    }
+  }
+
+  function performSearch() {
+    const kw = document.getElementById('search-keyword').value;
+    const au = document.getElementById('search-author').value;
+    const yr = document.getElementById('search-year').value;
+    filteredArticles = articles.filter(a =>
+      matchField(a.title, kw) &&
+      matchField(a.authors, au) &&
+      (yr.trim() ? matchField(String(a.year), yr) : true)
+    );
+    currentPage = 1;
+    renderPage();
+  }
+
+  function clearSearch() {
+    document.getElementById('search-keyword').value = '';
+    document.getElementById('search-author').value = '';
+    document.getElementById('search-year').value = '';
+    filteredArticles = [...articles];
+    currentPage = 1;
+    renderPage();
+  }
+
+  document.querySelectorAll('.search-row input').forEach(input => {
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') performSearch(); });
+  });
+
+  // ==========================================
+  // PAGINATION
+  // ==========================================
+  const PER_PAGE = 10;
+  let currentPage = 1;
+
+  function renderPage() {
+    const total = filteredArticles.length;
+    const totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
+    if (currentPage > totalPages) currentPage = totalPages;
+    const start = (currentPage - 1) * PER_PAGE;
+    const slice = filteredArticles.slice(start, start + PER_PAGE);
+
+    const container = document.getElementById('article-list');
+    if (total === 0) {
+      container.innerHTML = '<div class="no-results">No articles match your search criteria.</div>';
+    } else {
+      container.innerHTML = slice.map(a => `
+        <li class="article-item" onclick="openDetail(${a.id})">
+          <div class="article-item-title">${a.title}</div>
+          <div class="article-item-meta">
+            <span class="article-item-author">${a.authors}</span>
+            <span class="article-item-issue">${a.year} (No. ${a.issue})</span>
+          </div>
+        </li>
+      `).join('');
+    }
+
+    const pagDiv = document.getElementById('pagination');
+    if (totalPages <= 1) {
+      pagDiv.innerHTML = `<span class="pagination-info">${total} article${total !== 1 ? 's' : ''}</span>`;
+      return;
+    }
+    let h = `<button ${currentPage===1?'disabled':''} onclick="goToPage(${currentPage-1})">\u2039</button>`;
+    for (let p = 1; p <= totalPages; p++) {
+      h += `<button class="${p===currentPage?'active-page':''}" onclick="goToPage(${p})">${p}</button>`;
+    }
+    h += `<button ${currentPage===totalPages?'disabled':''} onclick="goToPage(${currentPage+1})">\u203A</button>`;
+    h += `<span class="pagination-info">${start+1}\u2013${Math.min(start+PER_PAGE,total)} of ${total}</span>`;
+    h += `<span class="pagination-goto">Go to <input type="text" id="page-input" placeholder="${currentPage}" onkeydown="if(event.key==='Enter')goToInputPage()"> </span>`;
+    pagDiv.innerHTML = h;
+  }
+
+  function goToPage(p) { currentPage = p; renderPage(); }
+
+  function goToInputPage() {
+    const input = document.getElementById('page-input');
+    const val = parseInt(input.value, 10);
+    const total = filteredArticles.length;
+    const totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
+    if (isNaN(val) || val < 1) { input.value = ''; return; }
+    currentPage = Math.min(val, totalPages);
+    renderPage();
+  }
+
+  // ==========================================
+  // ARTICLE DETAIL
+  // ==========================================
+  function openDetail(id) {
+    const a = articles.find(x => x.id === id);
+    if (!a) return;
+    const citation = `${a.authors} ${a.year}. ${a.title}. <em>Elysium</em>, <b>No. ${a.issue}</b>: ${a.pages}.`;
+
+    const previewPath = previewPdfPath(a);
+    const previewBtn = previewPath
+      ? `<button class="btn-pdf btn-pdf-preview" onclick="togglePdfPreview('${previewPath.replace(/'/g, "\\'")}', '${a.zenodoUrl}')">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          Preview PDF
+        </button>`
+      : '';
+
+    document.getElementById('detail-content').innerHTML = `
+      <div class="detail-title">${a.title}</div>
+      <div class="detail-authors">${a.authors}</div>
+      <div class="detail-issue">${a.year} &middot; No. ${a.issue} &middot; pp. ${a.pages}</div>
+      <div class="detail-doi">DOI: <a href="https://doi.org/${a.doi}" target="_blank" rel="noopener">${a.doi}</a></div>
+      <div class="detail-stats" id="detail-stats">Loading usage statistics&hellip;</div>
+      <div class="detail-section-label">Abstract</div>
+      <div class="detail-abstract">${a.abstract}</div>
+      <div class="detail-section-label">Citation</div>
+      <div class="detail-citation" id="citation-block">
+        ${citation}
+        <button class="copy-citation" onclick="copyCitation()">Copy</button>
+      </div>
+      <div class="detail-actions">
+${previewBtn}
+        <a class="btn-pdf btn-pdf-download" href="${a.pdfUrl}" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PDF
+        </a>
+        <a class="btn-pdf btn-pdf-download" href="${a.zenodoUrl}" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View on Zenodo
+        </a>
+      </div>
+      <div class="pdf-preview-container" id="pdf-preview"></div>
+    `;
+
+    loadZenodoStats(zenodoRecid(a.zenodoUrl), document.getElementById('detail-stats'));
+
+    document.getElementById('article-overlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  // ==========================================
+  // ZENODO USAGE STATISTICS
+  // Reads views / downloads straight from the Zenodo REST API.
+  // These are Zenodo's own counters (activity on the Zenodo record),
+  // NOT clicks made on this website. If the request fails for any
+  // reason the line is simply hidden, so nothing else breaks.
+  // ==========================================
+  const zenodoStatsCache = {};   // recid -> {views, downloads} | null
+
+  function zenodoRecid(url) {
+    const m = String(url || '').match(/records?\/(\d+)/);
+    return m ? m[1] : null;
+  }
+
+  function normalizeStats(stats) {
+    if (!stats) return null;
+    // Handles both the legacy flat shape and the InvenioRDM nested shape.
+    const s = stats.this_version || stats;
+    const views = (s.unique_views !== undefined) ? s.unique_views : s.views;
+    const downloads = (s.unique_downloads !== undefined) ? s.unique_downloads : s.downloads;
+    if (typeof views !== 'number' && typeof downloads !== 'number') return null;
+    return { views: views, downloads: downloads };
+  }
+
+  function renderStats(el, s) {
+    if (!el) return;
+    if (!s) { el.style.display = 'none'; return; }
+    const fmt = n => (typeof n === 'number' ? n.toLocaleString('en-US') : '\u2014');
+    el.style.display = '';
+    el.innerHTML = `Zenodo: <b>${fmt(s.views)}</b> views &middot; <b>${fmt(s.downloads)}</b> downloads`;
+  }
+
+  async function loadZenodoStats(recid, el) {
+    if (!el) return;
+    if (!recid) { el.style.display = 'none'; return; }
+    if (zenodoStatsCache[recid] !== undefined) { renderStats(el, zenodoStatsCache[recid]); return; }
+    try {
+      const r = await fetch(`https://zenodo.org/api/records/${recid}`, { headers: { 'Accept': 'application/json' } });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const data = await r.json();
+      const s = normalizeStats(data.stats);
+      zenodoStatsCache[recid] = s;
+      renderStats(el, s);
+    } catch (err) {
+      console.warn('Zenodo stats unavailable:', err);
+      zenodoStatsCache[recid] = null;
+      renderStats(el, null);
+    }
+  }
+
+  function closeDetail(e) {
+    if (e && e.target !== document.getElementById('article-overlay')) return;
+    document.getElementById('article-overlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
+
+  // ==========================================
+  // PDF PREVIEW
+  //
+  // The Zenodo-hosted file cannot be shown inside this page: Zenodo serves it
+  // with "Content-Disposition: attachment" and its file route does not allow
+  // cross-origin reads. So the preview uses a short (2-page) copy committed to
+  // this repository instead. Because that copy is same-origin, neither
+  // restriction applies.
+  //
+  // Rendering is done with PDF.js rather than an <iframe>, because Android
+  // Chrome does not render PDFs inside iframes (it shows a blank box). Drawing
+  // to <canvas> behaves identically on desktop and mobile.
+  //
+  // Expected path:  previews/<same filename as on Zenodo>_preview.pdf
+  // Override for a single article by adding a previewPdf field to its record.
+  // ==========================================
+  const PREVIEW_DIR = 'previews/';
+
+  function previewPdfPath(a) {
+    if (a.previewPdf) return a.previewPdf;
+    if (!a.pdfUrl) return null;
+    const i = a.pdfUrl.indexOf('/files/');
+    if (i === -1) return null;
+    let name = a.pdfUrl.slice(i + 7).split('?')[0].replace(/\/content$/, '');
+    try { name = decodeURIComponent(name); } catch (e) { /* already plain text */ }
+    if (!/\.pdf$/i.test(name)) return null;
+    return PREVIEW_DIR + name.replace(/\.pdf$/i, '_preview.pdf');
+  }
+
+  const PDFJS_VERSION = '3.11.174';
+  const PDFJS_SRC    = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VERSION}/pdf.min.js`;
+  const PDFJS_WORKER = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VERSION}/pdf.worker.min.js`;
+
+  let pdfjsPromise = null;
+
+  function loadPdfJs() {
+    if (pdfjsPromise) return pdfjsPromise;
+    pdfjsPromise = new Promise((resolve, reject) => {
+      const sc = document.createElement('script');
+      sc.src = PDFJS_SRC;
+      sc.onload = () => {
+        const lib = window.pdfjsLib || window['pdfjs-dist/build/pdf'];
+        if (!lib) { reject(new Error('pdf.js global not found')); return; }
+        lib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+        resolve(lib);
+      };
+      sc.onerror = () => reject(new Error('pdf.js could not be loaded'));
+      document.head.appendChild(sc);
+    });
+    return pdfjsPromise;
+  }
+
+  function pageWord(n) { return n === 1 ? 'page' : 'pages'; }
+
+  async function togglePdfPreview(path, recordUrl) {
+    const box = document.getElementById('pdf-preview');
+    if (!box) return;
+
+    if (box.classList.contains('active')) {          // second click closes it
+      box.classList.remove('active');
+      box.innerHTML = '';
+      return;
+    }
+
+    box.classList.add('active');
+    box.innerHTML = '<div class="pdf-status">Loading preview&hellip;</div>';
+
+    try {
+      const lib = await loadPdfJs();
+      const doc = await lib.getDocument({ url: path }).promise;
+
+      box.innerHTML = '';
+
+      const head = document.createElement('div');
+      head.className = 'pdf-status';
+      head.innerHTML = `Showing only the first ${doc.numPages === 1 ? '' : doc.numPages + ' '}${pageWord(doc.numPages)}. ` +
+                       `<a href="${recordUrl}" target="_blank" rel="noopener">Read the full article on Zenodo</a>`;
+      box.appendChild(head);
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cssWidth = box.clientWidth - 24;         // minus container padding
+
+      for (let n = 1; n <= doc.numPages; n++) {
+        const page = await doc.getPage(n);
+        const base = page.getViewport({ scale: 1 });
+        const viewport = page.getViewport({ scale: (cssWidth / base.width) * dpr });
+
+        const canvas = document.createElement('canvas');
+        canvas.width  = Math.floor(viewport.width);
+        canvas.height = Math.floor(viewport.height);
+        box.appendChild(canvas);
+
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport: viewport }).promise;
+      }
+
+    } catch (err) {
+      console.warn('PDF preview failed:', err, '\npath:', path);
+      box.innerHTML = `<div class="pdf-status">The preview is unavailable.<br>
+        <a href="${recordUrl}" target="_blank" rel="noopener">Read the full article on Zenodo</a></div>`;
+    }
+  }
+
+  function copyEmail(btn) {
+    const email = 'jibril.flueqel@gmail.com';
+    navigator.clipboard.writeText(email).then(() => {
+      const span = btn.querySelector('span');
+      const original = span.textContent;
+      span.textContent = 'Copied!';
+      setTimeout(() => span.textContent = original, 1500);
+    });
+  }
+
+  function copyCitation() {
+    const block = document.getElementById('citation-block');
+    const text = block.innerText.replace('Copy','').replace('Copied!','').trim();
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = block.querySelector('.copy-citation');
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy', 1500);
+    });
+  }
+
+  // ==========================================
+  // SCROLL BUTTONS — show on activity, fade out when the page is idle
+  // (prevents them from covering text on narrow/mobile screens)
+  // ==========================================
+  const scrollButtons = document.querySelector('.scroll-buttons');
+  const IDLE_MS = 1600;          // how long they stay after the last activity
+  let idleTimer = null;
+  let pinned = false;            // true while the pointer rests on them
+
+  function revealScrollButtons() {
+    scrollButtons.classList.add('is-visible');
+    clearTimeout(idleTimer);
+    if (!pinned) idleTimer = setTimeout(hideScrollButtons, IDLE_MS);
+  }
+
+  function hideScrollButtons() {
+    scrollButtons.classList.remove('is-visible');
+  }
+
+  ['scroll', 'touchstart', 'touchmove', 'wheel', 'pointerdown', 'mousemove', 'keydown']
+    .forEach(evt => window.addEventListener(evt, revealScrollButtons, { passive: true }));
+
+  scrollButtons.addEventListener('pointerenter', () => {
+    pinned = true;
+    clearTimeout(idleTimer);
+    scrollButtons.classList.add('is-visible');
+  });
+
+  scrollButtons.addEventListener('pointerleave', () => {
+    pinned = false;
+    revealScrollButtons();
+  });
+
+  revealScrollButtons();         // brief hint on load, then fades
+
+  // ==========================================
+  // INIT
+  // ==========================================
+  navigateTo('about');
+  filteredArticles = [...articles];
+  renderPage();
+</script>
+</body>
+</html>
