@@ -1225,6 +1225,18 @@ const articles = [
       zenodoUrl: "https://zenodo.org/records/20618676",
       pdfUrl: "https://zenodo.org/records/20618676/files/Elysium. 2026. No. 5.pdf",
       pages: "1\u201334"
+    },
+    {
+      id: 6,
+      title: "What does Prendini (2026) mean for a (non-)taxonomic end-user?",
+      authors: "Tang, V.",
+      year: 2026,
+      issue: "6",
+      abstract: "Prendini (2026) supplies the <i>Megataxa</i> series \u201cAll genera of the world\u201d with an inventory of the order Scorpiones alongside 595 nomenclatural acts affecting extant taxa. The series invites inventories presented \u201c<i>in a currently accepted consensus higher classification</i>\u201d. The principal audit asks what an external reader can establish about the result from the paper and the literature it cites, consulting uncited publications where necessary (on several matters examined here, Prendini (2026) omits work directly relevant to its own acts, leaving the paper insufficient on its own). It keeps four questions apart: whether a decision can be checked against public sources; whether its cited sources say what they are cited for; whether those sources, read as they stand, support the decision; and whether the decision is biologically correct. Only the first three are attempted here, and the third only to the extent that it can be settled by logic and general scientific method, without expert knowledge of scorpions. Each of the 595 acts was categorized, the 408 new combinations by inheritance from the act or passage that produces them. Of the 70 genus-level acts, 37% rely entirely on published sources, another 37% offer a published argument alongside a non-public component, and 26% depend on material or data the reader cannot see. All 70 state some evidential ground, unlike 2/24 suprageneric acts that give none. For 17 of the generic acts that offer a published argument, that argument does not carry the act without the non-public component. Of the 501 species-group acts, 408 are new combinations, most following from generic decisions, but only 113 of these follow the sinking of a genus; for most of the rest, the paper does not show whether a further judgment was needed. Among the 93 independent decisions, 57 rely on unpublished grounds, 24 give no checkable ground, and 12 cite a published source (in 3, the public component does not support the act). <b>Overall, 322 of the 595 acts cannot be checked in whole or in part.</b> Across the three rank-based sets, the proportion rises as the number of acts increases: 8% of suprageneric acts, 50% of generic acts, and 89% of independent specific decisions. Tracing the citations behind the 94 supraspecific acts reveals that 34 of those acts wholly or partly misreport a source the reader can consult by misstating or omitting things against the act, while 9 rest on grounds that fail to support them as they stand. 36 acts fail on at least one of these counts; 55 report their sources faithfully in the respects relevant to the act. Separately, 19 citations used in recurring arguments were verified against their sources; 6 say what they are cited for; another 6 faithfully report evidence (that bears on the claim for which it is cited but does not entail it) from a different rank or lineage. The remaining 7 fail in three ways: two omit the cited work\u2019s own answer to the objection raised; one reports the evidence faithfully but advances a reason that does not bear on it; and four attribute to cited works a position concerning a class of characters that those works do not state, even though the works themselves use characters of that class at the rank to which the supposed position refers. A prior question concerns what \u201cconsensus\u201d means. The International Code of Zoological Nomenclature confers no provisional validity on a taxonomic act. Article 23.3.6 provides that a later author who considers a synonymy erroneous may simply use the name as valid. No institutional fact determines what is \u201c<i>currently accepted</i>\u201d. The most direct operational interpretation of the series\u2019 requirement takes it to mean the <i>most recent published</i> treatment as of a stated date. On that reading, a paper\u2019s own new acts fall outside its own scope by construction. The other contributors to the series have adopted an attainable alternative, typically citing a source classification and telling readers where to check it. Prendini (2026), by contrast, retains the word \u201cconsensus\u201d by making itself the authority source. The paper should be retracted, since it does not show that its acts meet its own stated standards or that its classification is the one the series asked for.",
+      doi: "10.5281/zenodo.22215952",
+      zenodoUrl: "https://zenodo.org/records/22215952",
+      pdfUrl: "https://zenodo.org/records/22215952/files/Elysium. 2026. No. 6.pdf",
+      pages: "1\u2013239"
     }
   ];
 
@@ -1340,7 +1352,8 @@ const articles = [
   function openDetail(id) {
     const a = articles.find(x => x.id === id);
     if (!a) return;
-    const citation = `${a.authors} ${a.year}. ${a.title}. <em>Elysium</em>, <b>No. ${a.issue}</b>: ${a.pages}.`;
+    const titleStop = /[?!]$/.test(a.title.replace(/<[^>]+>/g, '').trim()) ? '' : '.';   // no "?." after a question
+    const citation = `${a.authors} ${a.year}. ${a.title}${titleStop} <em>Elysium</em>, <b>No. ${a.issue}</b>: ${a.pages}.`;
 
     const previewPath = previewPdfPath(a);
     const previewBtn = previewPath
